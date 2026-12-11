@@ -35,6 +35,8 @@ A local Node.js website for the ₹100 annual e-paper subscription. It includes 
 
 Registrations are saved locally in `data\registrations.json`. Keep this file private and backed up. It is excluded from Git by `.gitignore`.
 
+On Vercel, the app uses the function's temporary directory because the deployed project files are read-only. That storage is ephemeral and can be cleared when an instance restarts; do not use it as the durable registration store. Configure persistent storage before accepting live registrations.
+
 ## Connect the existing tracking spreadsheet
 
 The configured tracking spreadsheet ID is already in `.env.example`:

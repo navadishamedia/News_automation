@@ -4,6 +4,7 @@ const express = require("express");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const crypto = require("crypto");
 const Razorpay = require("razorpay");
@@ -12,7 +13,9 @@ const { google } = require("googleapis");
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
 const ROOT = __dirname;
-const DATA_DIR = path.join(ROOT, "data");
+const DATA_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), "nava-disha-data")
+  : path.join(ROOT, "data");
 const DATA_FILE = path.join(DATA_DIR, "registrations.json");
 const PRICE_PAISE = 10000;
 const CURRENCY = "INR";
