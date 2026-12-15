@@ -3,12 +3,354 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nava Disha | E-Paper Subscription</title>
-<style>
-:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#172033;background:#f4f6fa;--navy:#102447;--orange:#f28c28;--gold:#ffbd59}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 18%,#fff7ed 0,transparent 35%),linear-gradient(135deg,#f7f9fc,#eef2f8);position:relative}
-body:before{content:"NAVA DISHA";position:fixed;left:50%;top:52%;transform:translate(-50%,-50%) rotate(-27deg);font-size:clamp(54px,13vw,150px);font-weight:900;letter-spacing:.12em;white-space:nowrap;color:#102447;opacity:.035;pointer-events:none;z-index:0}
-.top,main{position:relative;z-index:1}.top{background:linear-gradient(120deg,#0b1933 0%,#102447 58%,#1c3d6b 100%);color:white;padding:30px 18px 32px;position:relative;overflow:hidden;border-bottom:4px solid var(--orange)}.top:after{content:"ND";position:absolute;right:max(18px,calc((100vw - 900px)/2));top:-32px;font-size:150px;font-weight:900;color:#fff;opacity:.055;letter-spacing:-.12em;pointer-events:none}.wrap{max-width:900px;margin:auto;position:relative}.brand{font-size:28px;font-weight:900;letter-spacing:2px;display:flex;align-items:center;gap:11px}.brand:before{content:"N";display:inline-grid;place-items:center;width:42px;height:42px;border:2px solid var(--gold);border-radius:13px;color:var(--gold);font-size:24px;box-shadow:inset 0 0 0 4px #ffffff0c}.tag{color:#d6deed;margin-top:8px;font-size:14px;letter-spacing:.3px}.hero-note{margin-top:18px;color:#fff;padding:10px 13px;border:1px solid #ffffff26;border-radius:12px;background:#ffffff0c;display:inline-block;font-size:12px;letter-spacing:.3px}.price{background:linear-gradient(120deg,#fff 0%,#fffaf3 100%);border:1px solid #f0dfca;border-radius:18px;padding:20px;margin:20px 0;display:flex;justify-content:space-between;align-items:center;gap:15px;box-shadow:0 12px 30px #13264a0b}.price strong{font-size:30px;color:var(--navy)}.pill{background:#fff1df;color:#884600;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:800;border:1px solid #ffe0b8}main{max-width:900px;margin:0 auto;padding:0 18px 40px}.panel{background:#ffffffed;border:1px solid #e1e6ef;border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 8px 26px #13264a0a;backdrop-filter:blur(2px)}h2{font-size:18px;margin:0 0 20px;color:var(--navy);display:flex;align-items:center;gap:10px}h2:before{content:"";width:5px;height:22px;border-radius:5px;background:linear-gradient(var(--orange),var(--gold));display:inline-block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:7px}.wide{grid-column:1/-1}label{font-size:13px;font-weight:700;color:#38445b}input,select{width:100%;border:1px solid #cbd3df;border-radius:10px;padding:12px;font:inherit;background:#fff;color:#172033;transition:border-color .15s,box-shadow .15s}input:focus,select:focus{outline:0;border-color:var(--orange);box-shadow:0 0 0 3px #f28c2822}.check{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;margin:14px 0}.check input{width:auto;margin-top:3px}.btn{background:linear-gradient(100deg,#f28c28,#ffb34d);border:0;border-radius:12px;padding:15px 18px;font-size:15px;font-weight:900;color:#1d2430;cursor:pointer;width:100%;box-shadow:0 8px 18px #f28c2830;transition:transform .15s,box-shadow .15s}.btn:hover{transform:translateY(-1px);box-shadow:0 11px 22px #f28c283d}.btn:disabled{opacity:.55;cursor:wait}.muted{font-size:12px;color:#6a7487;line-height:1.5}.notice{display:none;padding:13px;border-radius:10px;margin:14px 0;line-height:1.5}.notice.ok{display:block;background:#eaf8ef;color:#165b30}.notice.err{display:block;background:#fff0ed;color:#8d2b1d}.footer{text-align:center;color:#6c7585;font-size:12px;padding:20px 10px;border-top:1px solid #e0e6ef;margin-top:24px}.hidden{display:none!important}.reporter-note{font-size:11px;color:#7b8495;margin-top:2px}@media(max-width:650px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.panel{padding:18px}.price strong{font-size:25px}.top{padding:25px 18px}.brand{font-size:24px}}
-</style>
+
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #303568;
+  background: #e5f6fc;
+  --navy: #303568;
+  --orange: #e52e32;
+  --gold: #8ccfe8;
+  --sky: #e5f6fc;
+  --dark-text: #303568;
+  --border: #b8dce9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #dff3fb 0%, #effaff 50%, #d9f0fa 100%);
+  color: var(--dark-text);
+  font-weight: 600;
+  position: relative;
+}
+
+body:before {
+  content: "NAVA DISHA";
+  position: fixed;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%) rotate(-27deg);
+  font-size: clamp(54px, 13vw, 150px);
+  font-weight: 900;
+  letter-spacing: .12em;
+  white-space: nowrap;
+  color: #303568;
+  opacity: .045;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.top,
+main {
+  position: relative;
+  z-index: 1;
+}
+
+.top {
+  background: linear-gradient(120deg, #d8f1fb 0%, #e8f8fd 55%, #c9eaf7 100%);
+  color: var(--navy);
+  padding: 30px 18px 32px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 4px solid #d92c32;
+}
+
+.top:after {
+  content: "ND";
+  position: absolute;
+  right: max(18px, calc((100vw - 900px) / 2));
+  top: -32px;
+  font-size: 150px;
+  font-weight: 900;
+  color: #303568;
+  opacity: .07;
+  letter-spacing: -.12em;
+  pointer-events: none;
+}
+
+.wrap {
+  max-width: 900px;
+  margin: auto;
+  position: relative;
+}
+
+.brand {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #303568;
+}
+
+.brand:before {
+  content: "N";
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 2px solid #303568;
+  border-radius: 13px;
+  color: #303568;
+  font-size: 24px;
+  font-weight: 900;
+  background: #c9eaf7;
+}
+
+.tag {
+  color: #303568;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .3px;
+}
+
+.hero-note {
+  margin-top: 18px;
+  color: #303568;
+  padding: 10px 13px;
+  border: 1px solid #a9d8e9;
+  border-radius: 12px;
+  background: #ffffff80;
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .3px;
+}
+
+.price {
+  background: linear-gradient(120deg, #ffffff 0%, #eaf8fd 100%);
+  border: 1px solid #b8dce9;
+  border-radius: 18px;
+  padding: 20px;
+  margin: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 12px 30px #30356812;
+}
+
+.price strong {
+  font-size: 30px;
+  color: #303568;
+  font-weight: 900;
+}
+
+.pill {
+  background: #ffe8e8;
+  color: #c5212b;
+  border-radius: 30px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 900;
+  border: 1px solid #f3b9bb;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 18px 40px;
+}
+
+.panel {
+  background: #fafdff;
+  border: 1px solid #b8dce9;
+  border-radius: 18px;
+  padding: 24px;
+  margin: 18px 0;
+  box-shadow: 0 8px 26px #3035680c;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 900;
+  margin: 0 0 20px;
+  color: #303568;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+h2:before {
+  content: "";
+  width: 5px;
+  height: 22px;
+  border-radius: 5px;
+  background: linear-gradient(#d92c32, #f06a6e);
+  display: inline-block;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 900;
+  color: #303568;
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid #a9d3e2;
+  border-radius: 10px;
+  padding: 12px;
+  font: inherit;
+  font-weight: 600;
+  background: #ffffff;
+  color: #303568;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+input::placeholder {
+  color: #77859c;
+  font-weight: 500;
+}
+
+input:focus,
+select:focus {
+  outline: 0;
+  border-color: #303568;
+  box-shadow: 0 0 0 3px #3035681c;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 14px 0;
+  color: #303568;
+}
+
+.check input {
+  width: auto;
+  margin-top: 3px;
+  accent-color: #303568;
+}
+
+.btn {
+  background: linear-gradient(100deg, #303568, #414a88);
+  border: 0;
+  border-radius: 12px;
+  padding: 15px 18px;
+  font-size: 15px;
+  font-weight: 900;
+  color: #ffffff;
+  cursor: pointer;
+  width: 100%;
+  box-shadow: 0 8px 18px #30356830;
+  transition: transform .15s, box-shadow .15s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 11px 22px #30356840;
+  background: linear-gradient(100deg, #262b59, #303568);
+}
+
+.btn:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.muted {
+  font-size: 12px;
+  font-weight: 600;
+  color: #596681;
+  line-height: 1.5;
+}
+
+.notice {
+  display: none;
+  padding: 13px;
+  border-radius: 10px;
+  margin: 14px 0;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.notice.ok {
+  display: block;
+  background: #e6f7ec;
+  color: #165b30;
+}
+
+.notice.err {
+  display: block;
+  background: #fff0f0;
+  color: #a11e28;
+}
+
+.footer {
+  text-align: center;
+  color: #303568;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 20px 10px;
+  border-top: 1px solid #b8dce9;
+  margin-top: 24px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.reporter-note {
+  font-size: 11px;
+  font-weight: 600;
+  color: #596681;
+  margin-top: 2px;
+}
+
+@media (max-width: 650px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wide {
+    grid-column: auto;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .price strong {
+    font-size: 25px;
+  }
+
+  .top {
+    padding: 25px 18px;
+  }
+
+  .brand {
+    font-size: 24px;
+  }
+}
+
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
 <body>
