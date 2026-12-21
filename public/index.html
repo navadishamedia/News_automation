@@ -450,6 +450,51 @@ function fillReporterMandalOptions() {
  reporterMandalSelect.disabled = !selectedRegion;
  if (previous && [...reporterMandalSelect.options].some(o => o.value === previous)) reporterMandalSelect.value = previous;
 }
+function normalizePlace(value) {
+ return String(value || "")
+  .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase().replace(/\b(mandal|municipality|district|constituency)\b/g, "")
+  .replace(/[^a-z0-9]/g, "").trim();
+}
+function autoAssignReporterForMandal() {
+ const region = regionSelect.value;
+ const selectedMandal = reporterMandalSelect.value;
+ if (!region || !selectedMandal || selectedMandal === "__other__") return false;
+ const target = normalizePlace(selectedMandal);
+ const candidates = APPROVED_REPORTERS.filter(r => r.region === region);
+ // Prefer an exact reporter-location match; use the reporter's role/constituency only
+ // when its wording clearly contains the selected mandal name.
+ const exact = candidates.filter(r => normalizePlace(r.location) === target);
+ let matches = exact;
+ if (!matches.length) {
+  matches = candidates.filter(r => {
+   const location = normalizePlace(r.location);
+   const role = normalizePlace(r.role);
+   return (location && (location.includes(target) || target.includes(location))) ||
+          (role && role.includes(target));
+  });
+ }
+ if (!matches.length) {
+  document.getElementById("reporterListNote").textContent =
+   "No reporter is mapped to this mandal in the current directory. Please select a reporter manually.";
+  return false;
+ }
+ // If more than one contact covers the same location, prefer the bureau/district
+ // staff reporter; otherwise choose the first exact directory match.
+ matches.sort((a,b) => {
+  const aBureau = /district staff reporter|bureau/i.test(a.role) ? 1 : 0;
+  const bBureau = /district staff reporter|bureau/i.test(b.role) ? 1 : 0;
+  return bBureau - aBureau;
+ });
+ const chosen = matches[0];
+ const option = [...reporterSelect.options].find(o => o.dataset.name === chosen.name && o.dataset.location === chosen.location && o.dataset.phone === chosen.phone);
+ if (!option) return false;
+ reporterSelect.value = option.value;
+ updateReporterFields();
+ document.getElementById("reporterListNote").textContent =
+  "Auto-assigned " + chosen.name + " for " + selectedMandal + ". You can change the reporter if needed.";
+ return true;
+}
 function fillReporterOptions(keepSelection=false) {
  const prior = keepSelection ? reporterSelect.value : "";
  reporterSelect.innerHTML = "";
@@ -491,6 +536,15 @@ function updateReporterFields() {
  }
 }
 regionSelect.addEventListener("change", () => { fillReporterMandalOptions(); fillReporterOptions(false); });
+reporterMandalSelect.addEventListener("change", () => {
+ if (reporterMandalSelect.value === "__other__") {
+  document.getElementById("reporterListNote").textContent = "No automatic assignment for Other / not listed. Please select a reporter manually.";
+  return;
+ }
+ if (!autoAssignReporterForMandal() && !reporterMandalSelect.value) {
+  document.getElementById("reporterListNote").textContent = "Select a mandal to auto-assign a matching reporter, or choose one manually.";
+ }
+});
 reporterSelect.addEventListener("change", updateReporterFields);
 fillReporterMandalOptions();
 reporterIdInput.addEventListener("input",()=>{reporterIdInput.dataset.userEdited="1";});
