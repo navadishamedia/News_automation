@@ -113,6 +113,7 @@ async function ensureSheetHeaders(sheets) {
   return headers;
 }
 function sheetRow(reg, headers) {
+  const amount = PRICE_PAISE / 100;
   const map = {
     "Timestamp": reg.createdAt,
     "Registration ID": reg.registrationId,
@@ -128,8 +129,8 @@ function sheetRow(reg, headers) {
     "PIN Code": reg.pinCode,
     "Preferred Language": reg.language,
     "Preferred Delivery Time": reg.deliveryTime === "06:00" ? "6:00 AM IST" : "8:00 AM IST",
-    "Subscription Plan": "Annual Subscription — ₹100 (12 months)",
-    "Subscription Amount": 100,
+    "Subscription Plan": `Annual Subscription — ₹${amount} (12 months)`,
+    "Subscription Amount": amount,
     "Referral Source": reg.referralSource,
     "Referred By": reg.referredBy || "",
     "Reporter Region / District": reg.reporterRegion || "",
@@ -255,7 +256,7 @@ app.use(express.json({ limit: "30kb" }));
 app.get("/api/config", (req, res) => {
   res.json({
     razorpayConfigured: razorpayReady(),
-    annualAmount: 100,
+    annualAmount: PRICE_PAISE / 100,
     currency: CURRENCY,
     plan: "Annual Subscription — 12 months"
   });
@@ -270,6 +271,7 @@ app.post("/api/register", async (req, res) => {
   const duplicate = rows.find(r => r.phone === phone && r.activationStatus === "Active");
   if (duplicate) return res.status(409).json({ error: "An active subscription already exists for this number. Please contact Nava Disha support." });
 
+  const amount = PRICE_PAISE / 100;
   const registrationId = "ND-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + crypto.randomBytes(3).toString("hex").toUpperCase();
   const reg = {
     registrationId, createdAt: new Date().toISOString(),
@@ -283,7 +285,7 @@ app.post("/api/register", async (req, res) => {
     referredBy: clean(req.body.referredBy, 120), reporterRegion: clean(req.body.reporterRegion, 100),
     reporterName: clean(req.body.reporterName, 120), reporterLocation: clean(req.body.reporterLocation, 160),
     reporterId: clean(req.body.reporterId, 80), referralPhone: clean(req.body.referralPhone, 30),
-    consent: true, plan: "Annual Subscription — ₹100 (12 months)", amount: 100,
+    consent: true, plan: `Annual Subscription — ₹${amount} (12 months)`, amount,
     registrationStatus: "Pending", paymentStatus: "Pending",
     paymentVerificationStatus: "Pending", razorpayOrderId: "", razorpayPaymentId: "",
     paymentVerifiedAt: "", paymentVerifiedBy: "", adminApprovalStatus: "Pending",
