@@ -17,7 +17,7 @@ const DATA_DIR = process.env.VERCEL
   ? path.join(os.tmpdir(), "nava-disha-data")
   : path.join(ROOT, "data");
 const DATA_FILE = path.join(DATA_DIR, "registrations.json");
-const PRICE_PAISE = 100;
+const PRICE_PAISE = 10000;
 const CURRENCY = "INR";
 const TRACKING_HEADERS = [
   "Timestamp", "Registration ID", "Full Name", "WhatsApp Mobile Number",
