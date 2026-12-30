@@ -8,8 +8,14 @@
   font-family: Inter, "Segoe UI", Arial, sans-serif;
   color: #303568;
   background: #e5f6fc;
+  --bg: #e5f6fc;
+  --surface: #fafdff;
+  --text: #303568;
   --navy: #303568;
   --orange: #e52e32;
+  --accent: #303568;
+  --accent-2: #e52e32;
+  --logo-bg: transparent;
   --gold: #8ccfe8;
   --sky: #e5f6fc;
   --dark-text: #303568;
@@ -23,8 +29,8 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: linear-gradient(135deg, #dff3fb 0%, #effaff 50%, #d9f0fa 100%);
-  color: var(--dark-text);
+  background: linear-gradient(135deg, #dff3fb 0%, var(--bg) 50%, #d9f0fa 100%);
+  color: var(--text);
   font-weight: 600;
   position: relative;
 }
@@ -39,7 +45,7 @@ body:before {
   font-weight: 900;
   letter-spacing: .12em;
   white-space: nowrap;
-  color: #303568;
+  color: var(--accent);
   opacity: .045;
   pointer-events: none;
   z-index: 0;
@@ -53,11 +59,11 @@ main {
 
 .top {
    background: linear-gradient(120deg, #d8f1fb 0%, #e8f8fd 55%, #c9eaf7 100%);
-   color: var(--navy);
+   color: var(--accent);
    padding: 18px 18px 22px;
    position: relative;
    overflow: hidden;
-   border-bottom: 4px solid #d92c32;
+   border-bottom: 4px solid var(--accent-2);
 }
 
 .top:after {
@@ -67,7 +73,7 @@ main {
    top: -32px;
    font-size: 150px;
    font-weight: 900;
-   color: #303568;
+   color: var(--accent);
    opacity: .035;
    letter-spacing: -.12em;
    pointer-events: none;
@@ -87,13 +93,11 @@ main {
    display: flex;
    align-items: center;
    gap: 11px;
-   color: #303568;
+   color: var(--accent);
 }
 
-
-
 .tag {
-   color: #303568;
+   color: var(--text);
    margin-top: 8px;
    font-size: 14px;
    font-weight: 800;
@@ -102,7 +106,7 @@ main {
 
 .hero-note {
    margin-top: 13px;
-   color: #303568;
+   color: var(--text);
    padding: 8px 12px;
    border: 1px solid #a9d8e9;
    border-radius: 12px;
@@ -126,8 +130,10 @@ main {
   width: 100%;
   height: 145px;
   max-height: none;
-  object-fit: fill;
+  object-fit: contain;
   object-position: center;
+  background: var(--logo-bg);
+  border-radius: 10px;
   margin: 0;
 }
 
@@ -138,8 +144,8 @@ main {
 }
 
 .price {
-  background: linear-gradient(120deg, #ffffff 0%, #eaf8fd 100%);
-  border: 1px solid #b8dce9;
+  background: linear-gradient(120deg, var(--surface) 0%, #eaf8fd 100%);
+  border: 1px solid var(--border);
   border-radius: 18px;
   padding: 20px;
   margin: 20px 0;
@@ -152,7 +158,7 @@ main {
 
 .price strong {
   font-size: 30px;
-  color: #303568;
+  color: var(--accent);
   font-weight: 900;
 }
 
@@ -173,8 +179,8 @@ main {
 }
 
 .panel {
-  background: #fafdff;
-  border: 1px solid #b8dce9;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 18px;
   padding: 24px;
   margin: 18px 0;
@@ -185,7 +191,7 @@ h2 {
   font-size: 18px;
   font-weight: 900;
   margin: 0 0 20px;
-  color: #303568;
+  color: var(--accent);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -196,7 +202,7 @@ h2:before {
   width: 5px;
   height: 22px;
   border-radius: 5px;
-  background: linear-gradient(#d92c32, #f06a6e);
+  background: linear-gradient(var(--accent-2), #f06a6e);
   display: inline-block;
 }
 
@@ -219,7 +225,7 @@ h2:before {
 label {
   font-size: 13px;
   font-weight: 900;
-  color: #303568;
+  color: var(--text);
 }
 
 input,
@@ -231,7 +237,7 @@ select {
   font: inherit;
   font-weight: 600;
   background: #ffffff;
-  color: #303568;
+  color: var(--text);
   transition: border-color .15s, box-shadow .15s;
 }
 
@@ -243,7 +249,7 @@ input::placeholder {
 input:focus,
 select:focus {
   outline: 0;
-  border-color: #303568;
+  border-color: var(--accent);
   box-shadow: 0 0 0 3px #3035681c;
 }
 
@@ -255,17 +261,17 @@ select:focus {
   font-weight: 600;
   line-height: 1.5;
   margin: 14px 0;
-  color: #303568;
+  color: var(--text);
 }
 
 .check input {
   width: auto;
   margin-top: 3px;
-  accent-color: #303568;
+  accent-color: var(--accent);
 }
 
 .btn {
-  background: linear-gradient(100deg, #303568, #414a88);
+  background: linear-gradient(100deg, var(--accent), #414a88);
   border: 0;
   border-radius: 12px;
   padding: 15px 18px;
@@ -281,7 +287,6 @@ select:focus {
 .btn:hover {
   transform: translateY(-1px);
   box-shadow: 0 11px 22px #30356840;
-  background: linear-gradient(100deg, #262b59, #303568);
 }
 
 .btn:disabled {
@@ -319,11 +324,11 @@ select:focus {
 
 .footer {
   text-align: center;
-  color: #303568;
+  color: var(--text);
   font-size: 12px;
   font-weight: 700;
   padding: 20px 10px;
-  border-top: 1px solid #b8dce9;
+  border-top: 1px solid var(--border);
   margin-top: 24px;
 }
 
@@ -350,11 +355,11 @@ select:focus {
     min-height: 100px;
   }
   .brand-logo {
-  width: 100%;
-  height: 95px;
-  object-fit: fill;
-  object-position: center;
-}
+    width: 100%;
+    height: 95px;
+    object-fit: contain;
+    object-position: center;
+  }
   .header-copy { padding: 2px 0; }
   .brand { font-size: clamp(17px, 4vw, 24px); letter-spacing: 1px; }
   .tag { margin-top: 5px; font-size: 10px; line-height: 1.35; }
@@ -373,16 +378,26 @@ select:focus {
         <div class="hero-note">YOUR NEWS · YOUR COMMUNITY · EVERY DAY</div>
       </div>
       <img
-  class="brand-logo"
-  src="/navadisha-logo.png"
-  alt="Nava Disha Telugu newspaper logo"
-  onerror="this.style.display='none'"
-/>
-  </div>
+        id="brandLogo"
+        class="brand-logo"
+        src="/navadisha-logo.png"
+        alt="Nava Disha Telugu newspaper logo"
+        onerror="this.style.display='none'"
+      />
+    </div>
   </div>
 </header>
 <main>
-<div class="price"><div><div style="font-weight:800">Whatsapp E-Paper Subscription</div><div class="muted">Annual. WhatsApp delivery</div></div><div style="text-align:right"><strong>₹100</strong><div class="pill"></div></div></div>
+<div class="price">
+  <div>
+    <div id="planTitle" style="font-weight:800">Whatsapp E-Paper Subscription</div>
+    <div id="planSubtitle" class="muted">Annual. WhatsApp delivery</div>
+  </div>
+  <div style="text-align:right">
+    <strong data-price-inr>₹100</strong>
+    <div class="pill"></div>
+  </div>
+</div>
 <div id="notice" class="notice" role="status"></div>
 <form id="registrationForm">
 <section class="panel"><h2>1. Subscriber details</h2><div class="grid">
@@ -409,7 +424,8 @@ select:focus {
 <div class="field"><label for="reporterId">Reporter / agent ID</label><input id="reporterId" name="reporterId" maxlength="80" placeholder="Enter if you have a separate reporter ID"></div>
 <div class="field wide"><label for="referralPhone">Referral contact number</label><input id="referralPhone" name="referralPhone" inputmode="tel" maxlength="30"></div>
 </div></section>
-<section class="panel"><h2>3. Plan and consent</h2><div class="price" style="margin:0 0 16px"><div><b>Annual Subscription</b><div class="muted">Valid for 12 months after activation</div></div><strong>₹100</strong></div>
+<section class="panel hidden" id="dynamicSection"><h2>Additional details</h2><div class="grid" id="dynamicFields"></div></section>
+<section class="panel"><h2>3. Plan and consent</h2><div class="price" style="margin:0 0 16px"><div><b>Annual Subscription</b><div class="muted">Valid for 12 months after activation</div></div><strong data-price-inr>₹100</strong></div>
 <label class="check"><input id="consent" type="checkbox" required><span>I agree to receive the Nava Disha e-paper and subscription-related messages through WhatsApp at the number provided. *</span></label>
 <label class="check"><input id="confirmation" type="checkbox" required><span>I confirm that my information is accurate and understand that subscription activation requires payment verification and administrator approval. *</span></label>
 <div class="muted">Your registration is not proof of payment. We will show payment confirmation only after the payment is verified by the server.</div>
@@ -422,9 +438,9 @@ select:focus {
 const form = document.getElementById("registrationForm");
 const btn = document.getElementById("submitBtn");
 const notice = document.getElementById("notice");
+let SITE_CFG = { annualAmount: 100, razorpayConfigured: false, activeTheme: { accent: "#303568" } };
+
 function show(message, type="ok"){notice.textContent=message;notice.className="notice "+type;notice.scrollIntoView({behavior:"smooth",block:"center"});}
-// Reporter directory transcribed from the supplied Nava Disha contact PDF.
- // Rows marked crossed-out, unclear, overwritten, or with uncertain names/numbers were excluded.
 const APPROVED_REPORTERS = [{"region":"Adilabad District","name":"Jurru Nagesh","location":"Adilabad","role":"District staff reporter (Bureau)","phone":"8074103803"},{"region":"Adilabad District","name":"B. Sandeep","location":"Luxettipet","role":"Luxettipet Constituency","phone":"9346394413"},{"region":"Adilabad District","name":"Rajender","location":"Hajipur","role":"Mancherial Constituency","phone":"9866170137"},{"region":"Adilabad District","name":"Rajeshwar Rao","location":"Nirmal","role":"Nirmal Constituency","phone":"9000002112"},{"region":"Nizamabad District","name":"ASHAIAH","location":"Kamareddy","role":"Kamareddy","phone":"8985316768"},{"region":"Karimnagar District","name":"Ram Gopal","location":"Karimnagar","role":"District staff reporter (Bureau)","phone":"9440021205"},{"region":"Karimnagar District","name":"Thallapalli Srinivas","location":"Adarsh Nagar (Korutla mandal)","role":"Korutla Constituency","phone":"9490093799"},{"region":"Karimnagar District","name":"Zilla Srinivas","location":"Korutla","role":"Korutla Constituency","phone":"9866030586"},{"region":"Karimnagar District","name":"Bale Muralidhar","location":"Jagityal","role":"Jagityal Constituency","phone":"9441850382"},{"region":"Karimnagar District","name":"Nampally Srinivas","location":"Manthani","role":"Peddapalli Constituency","phone":"9441448481"},{"region":"Karimnagar District","name":"Karengula Suresh","location":"Godavari Khani","role":"Ramagundam Constituency","phone":"9959653637"},{"region":"Karimnagar District","name":"Avunoori Karthik","location":"Rajanna Sircilla","role":"District staff reporter","phone":"9177580435"},{"region":"Medak District","name":"Pabbathi Surender Reddy","location":"Medak","role":"District staff reporter","phone":"9573585553"},{"region":"Medak District","name":"A. Yadagiri","location":"Kulcharam mandal","role":"Narsapur Constituency","phone":"9542030360"},{"region":"Medak District","name":"Kummari Veranna","location":"Sangareddy","role":"Sangareddy Constituency","phone":"9010251151"},{"region":"Medak District","name":"Ajaykrishna Racharla","location":"Patancheru","role":"Patancheru Constituency","phone":"9848756739"},{"region":"Medak District","name":"Chilumula Venkatesham","location":"Medak","role":"District staff reporter (Bureau)","phone":"9396955855"},{"region":"Medak District","name":"Ramesh","location":"Bejjanki","role":"Siddipet Constituency","phone":"9618940562"},{"region":"Medak District","name":"L. Naresh Babu","location":"Komuravelli","role":"Siddipet Constituency","phone":"9963530856"},{"region":"Medak District","name":"Vishnu","location":"Thup ran","role":"Gajwel Constituency","phone":"9640001314"},{"region":"Mahabubabad District","name":"Vijay Kumar","location":"Mahabubabad","role":"Mahabubabad Constituency","phone":"9010776290"},{"region":"Mahabubabad District","name":"Somarapu Sriramulu","location":"Kesamudram","role":"Mahabubabad Constituency","phone":"9849283891"},{"region":"Khammam District","name":"Wahab","location":"Kothagudem district","role":"Staff reporter (Khammam)","phone":"7981596951 / 9491403100"},{"region":"Khammam District","name":"M. Prabhakar","location":"Wyra","role":"Wyra Constituency","phone":"9705362253"},{"region":"Khammam District","name":"Naveen","location":"Badrachalam","role":"Badrachalam Constituency","phone":"7989694145"},{"region":"Khammam District","name":"Shaik Shreef","location":"Ashwaraopeta","role":"Ashwaraopeta","phone":"9676081119"},{"region":"Khammam District","name":"Kadari Venkatesh Rao","location":"Ashwaraopuram","role":"Pinapaka Constituency","phone":"9491892778"},{"region":"Nalgonda District","name":"Chiliveru Sanjeeva","location":"Nalgonda","role":"District staff reporter (Bureau)","phone":"9912351593"},{"region":"Nalgonda District","name":"Sagar Goud","location":"Chandur","role":"Munugode Constituency","phone":"7661061189"},{"region":"Nalgonda District","name":"Balaraju","location":"Nalgonda","role":"Nalgonda Constituency","phone":"9133131377"},{"region":"Nalgonda District","name":"Nagesh","location":"Halia (Anumula Mandal)","role":"Nagarjuna Sagar","phone":"6301364708"},{"region":"Suryapet","name":"V. Sanjeeva Reddy","location":"Huzurnagar","role":"Huzurnagar Constituency","phone":"9010027727"},{"region":"Suryapet","name":"Ramakrishna","location":"Nereducherla","role":"Huzurnagar Constituency","phone":"8247479011"},{"region":"Suryapet","name":"Saidulu","location":"Nadigudem","role":"Kodad Constituency","phone":"9391588358"},{"region":"Suryapet","name":"Gopi","location":"Mallacheruvu","role":"Huzurnagar Constituency","phone":"9010057727"},{"region":"Suryapet","name":"Naveen","location":"Ananthagiri","role":"Huzurnagar Constituency","phone":"9505965934"},{"region":"Suryapet","name":"Venkateshwarulu","location":"Garidepally","role":"Huzurnagar Constituency","phone":"8179871280"},{"region":"Suryapet","name":"Sandeep","location":"Palakid(u)","role":"Huzurnagar Constituency","phone":"6303475862"},{"region":"Yadadri Bhuvanagiri","name":"Dileep Kumar","location":"Yadadri Bhuvanagiri","role":"District staff reporter","phone":"8121840340"},{"region":"Yadadri Bhuvanagiri","name":"Madhusudhan Reddy","location":"Bhuvanagiri","role":"Yadadri Bhuvanagiri Constituency","phone":"9247463110"},{"region":"Yadadri Bhuvanagiri","name":"Linga Nayak","location":"Bomalaramaram","role":"Alair Constituency","phone":"9948976758"},{"region":"Yadadri Bhuvanagiri","name":"P. Krishna","location":"Alair","role":"Alair Constituency","phone":"9885078145"},{"region":"Mahabubnagar District","name":"Ravindhar","location":"Mahabubnagar","role":"District staff reporter","phone":"8885800253"},{"region":"Mahabubnagar District","name":"Pratap","location":"Midjil","role":"Jadcharla Constituency","phone":"9848707062"},{"region":"Mahabubnagar District","name":"Anil Kumar","location":"Mahabubnagar rural","role":"Mahabubnagar Constituency","phone":"9703086592"},{"region":"Wanaparthy","name":"Krishna Yadav","location":"Wanaparthy","role":"District staff reporter","phone":"9666444802"},{"region":"Wanaparthy","name":"Hussain","location":"Pabbair","role":"Wanaparthy Constituency","phone":"9441022356"},{"region":"Wanaparthy","name":"Raghu","location":"Srirangapuram","role":"Wanaparthy Constituency","phone":"9390226728"},{"region":"Wanaparthy","name":"Hari Kumar","location":"Gopalpet","role":"Wanaparthy Constituency","phone":"9966886344"},{"region":"Wanaparthy","name":"Ramullu Yadav","location":"Kothakota","role":"Wanaparthy Constituency","phone":"9000073016"},{"region":"Wanaparthy","name":"Sai Kumar","location":"Revalli","role":"Wanaparthy Constituency","phone":"8801087606"},{"region":"Jogulamba Gadwal","name":"Nagaraju","location":"Gadwal","role":"Gadwal Constituency","phone":"9440547008"},{"region":"Narayanpet","name":"Vikram","location":"Narayanpet","role":"District staff reporter (Bureau)","phone":"9985902689"},{"region":"Narayanpet","name":"Srinivas","location":"Makthal","role":"Makthal Constituency","phone":"9441983627"},{"region":"Rangareddy District","name":"Pagilla Ashok Chillapur","location":"Rangareddy","role":"District staff reporter (Bureau)","phone":"8686689555"},{"region":"Rangareddy District","name":"C. Ramesh","location":"Shadnagar","role":"Shadnagar Constituency","phone":"9885093396"},{"region":"Rangareddy District","name":"P. Vamshi Krishna","location":"Kothur","role":"Shadnagar Constituency","phone":"9700204991"},{"region":"Rangareddy District","name":"C. Srisailam","location":"Nandigama","role":"Shadnagar Constituency","phone":"9010129340"},{"region":"Rangareddy District","name":"V. Bhanu Teja","location":"Jilled Chowdergudem","role":"Shadnagar Constituency","phone":"9010032434"},{"region":"Rangareddy District","name":"P. Chandrashekar","location":"Kondurg","role":"Shadnagar Constituency","phone":"9848804482"},{"region":"Rangareddy District","name":"Boda Naresh","location":"Amangal","role":"Kalwakurthy Constituency","phone":"9951023355"},{"region":"Rangareddy District","name":"A. Anand","location":"Chevella","role":"Chevella Constituency","phone":"9959322454"},{"region":"Rangareddy District","name":"Srinivas","location":"Shabad","role":"Chevella Constituency","phone":"6303992057"},{"region":"Rangareddy District","name":"Mahender","location":"Ibrahimpatnam","role":"Ibrahimpatnam Constituency","phone":"9963642474"},{"region":"Rangareddy District","name":"Gyara Krishna Swamy","location":"Abdullapurmet","role":"Ibrahimpatnam Constituency","phone":"9581122747"},{"region":"Rangareddy District","name":"Raj Kumar","location":"Turkayamjal","role":"Ibrahimpatnam Constituency","phone":"8008347060"},{"region":"Rangareddy District","name":"Narsing","location":"Shamshabad","role":"Rajendra Nagar Constituency","phone":"9866017408"},{"region":"Rangareddy District","name":"B. Bharath","location":"L.B. Nagar","role":"L.B. Nagar Constituency","phone":"9666638555"},{"region":"Rangareddy District","name":"Umakanth","location":"Hayath Nagar","role":"L.B. Nagar Constituency","phone":"9502901803"},{"region":"Rangareddy District","name":"Mahender Reddy","location":"Rajendranagar","role":"Rajendra Nagar Constituency","phone":"9030558899"},{"region":"Rangareddy District","name":"Suresh","location":"Moinabad","role":"Moinabad","phone":"7799826270"},{"region":"Medchal–Malkajgiri","name":"Sharath","location":"Medchal","role":"District staff reporter (Bureau)","phone":"7893213132"},{"region":"Medchal–Malkajgiri","name":"Busa Raju","location":"Quthbullapur","role":"Quthbullapur Constituency","phone":"8985773435"},{"region":"Medchal–Malkajgiri","name":"Karnakar","location":"Ghatkesar","role":"Medchal Constituency","phone":"9700822822"},{"region":"Vikarabad","name":"N. Pramod Kumar","location":"Vikarabad","role":"District staff reporter (Bureau)","phone":"9959111012"},{"region":"Vikarabad","name":"Chary","location":"Mominpet","role":"Vikarabad Constituency","phone":"9989717951"},{"region":"Vikarabad","name":"Siddharth","location":"Bantwaram","role":"Vikarabad Constituency","phone":"9550364834"},{"region":"Vikarabad","name":"Inayat Ali","location":"Vikarabad","role":"Vikarabad Constituency","phone":"9949721326"},{"region":"Vikarabad","name":"Mohan","location":"Tandur","role":"Tandur Constituency","phone":"9052711868"},{"region":"Vikarabad","name":"Raghavendra Reddy","location":"Yalal","role":"Tandur Constituency","phone":"6305163173"},{"region":"Vikarabad","name":"Ramu","location":"Doma","role":"Parigi Constituency","phone":"9912388327"},{"region":"Vikarabad","name":"Veeru","location":"Daulatabad","role":"Kodangal Constituency","phone":"9848337732"},{"region":"Vikarabad","name":"Ravindhar","location":"Peddemul","role":"Tandur Constituency","phone":"8106504530"},{"region":"Vikarabad","name":"K. Srinivas","location":"Parigi","role":"Parigi Constituency","phone":"7036100236"},{"region":"Hyderabad District","name":"Srinivas","location":"Abids","role":"Nampally Constituency","phone":"9052260433"},{"region":"Other / Unassigned","name":"Venkateswara Rao","location":"Not specified","role":"Role not specified","phone":"7569060932"}];
 const regionSelect = document.getElementById("reporterRegion");
 const reporterSelect = document.getElementById("reporterName");
@@ -437,8 +453,6 @@ const regions = [...new Set(APPROVED_REPORTERS.map(r => r.region))].sort((a,b)=>
 for (const region of regions) {
  const option = document.createElement("option"); option.value = region; option.textContent = region; regionSelect.appendChild(option);
 }
-// Mandal options are keyed to the same region values used by the reporter directory.
-// This list is editable as the directory expands; it does not change reporter filtering.
 const MANDALS_BY_REGION = {
  "Adilabad District": ["Adilabad Rural", "Adilabad Urban", "Bela", "Bheempur", "Boath", "Gudihathnoor", "Ichoda", "Indervelly", "Jainad", "Mavala", "Narnoor", "Neradigonda", "Sirikonda", "Talamadugu", "Tamsi", "Utnoor"],
  "Nizamabad District": ["Armoor", "Balkonda", "Bheemgal", "Dharpally", "Dichpally", "Indalwai", "Jakranpally", "Kotagiri", "Makloor", "Mendora", "Mortad", "Mugpal", "Nandipet", "Navipet", "Nizamabad North", "Nizamabad Rural", "Nizamabad South", "Rudrur", "Varni", "Yedapally"],
@@ -488,8 +502,6 @@ function autoAssignReporterForMandal() {
  if (!region || !selectedMandal || selectedMandal === "__other__") return false;
  const target = normalizePlace(selectedMandal);
  const candidates = APPROVED_REPORTERS.filter(r => r.region === region);
- // Prefer an exact reporter-location match; use the reporter's role/constituency only
- // when its wording clearly contains the selected mandal name.
  const exact = candidates.filter(r => normalizePlace(r.location) === target);
  let matches = exact;
  if (!matches.length) {
@@ -505,8 +517,6 @@ function autoAssignReporterForMandal() {
    "No reporter is mapped to this mandal in the current directory. Please select a reporter manually.";
   return false;
  }
- // If more than one contact covers the same location, prefer the bureau/district
- // staff reporter; otherwise choose the first exact directory match.
  matches.sort((a,b) => {
   const aBureau = /district staff reporter|bureau/i.test(a.role) ? 1 : 0;
   const bBureau = /district staff reporter|bureau/i.test(b.role) ? 1 : 0;
@@ -551,7 +561,6 @@ function updateReporterFields() {
  reporterOtherWrap.classList.toggle("hidden", !isOther);
  reporterOtherInput.required = isOther;
  if (selected && selected.dataset.name) {
-  // Region selection filters the list; selecting any reporter fills the contact number.
   referralPhoneInput.value = selected.dataset.phone || "";
   referralPhoneInput.dataset.directoryPhone = selected.dataset.phone || "";
   if (!reporterIdInput.dataset.userEdited) reporterIdInput.value = "";
@@ -574,21 +583,113 @@ reporterMandalSelect.addEventListener("change", () => {
 reporterSelect.addEventListener("change", updateReporterFields);
 fillReporterMandalOptions();
 reporterIdInput.addEventListener("input",()=>{reporterIdInput.dataset.userEdited="1";});
-function values(){return {
- fullName:form.fullName.value, phone:form.phone.value, alternatePhone:form.alternatePhone.value,
- houseNumber:form.houseNumber.value, street:form.street.value, area:form.area.value,
- mandal:form.mandal.value, district:form.district.value, state:form.state.value,
- pinCode:form.pinCode.value, language:form.language.value, deliveryTime:form.deliveryTime.value,
- referralSource:form.referralSource.value, referredBy:form.referredBy.value,
- reporterRegion:regionSelect.value, reporterMandal:reporterMandalSelect.value === "__other__" ? "Other / not listed" : reporterMandalSelect.value,
- reporterName:reporterSelect.value === "__other__" ? reporterOtherInput.value : (reporterSelect.value === "__not_applicable__" ? "" : (reporterSelect.selectedOptions[0]?.dataset.name || "")),
- reporterLocation:reporterSelect.selectedOptions[0]?.dataset.location || "",
- reporterId:reporterIdInput.value,
- referralPhone:form.referralPhone.value, consent:document.getElementById("consent").checked
-};}
+
+function applyServerConfig(cfg) {
+  if (!cfg || typeof cfg !== "object") return;
+  SITE_CFG = { ...SITE_CFG, ...cfg };
+
+  const t = cfg.activeTheme;
+  if (t && typeof t === "object") {
+    const root = document.documentElement.style;
+    if (t.bg) root.setProperty("--bg", t.bg);
+    if (t.surface) root.setProperty("--surface", t.surface);
+    if (t.text) root.setProperty("--text", t.text);
+    if (t.accent) root.setProperty("--accent", t.accent);
+    if (t.accent2) root.setProperty("--accent-2", t.accent2);
+    if (t.logoBg) root.setProperty("--logo-bg", t.logoBg);
+  }
+
+  const logoEl = document.getElementById("brandLogo");
+  const nextLogo = cfg.assets?.logo || "/navadisha-logo.png";
+  if (logoEl && nextLogo) {
+    logoEl.style.display = "";
+    logoEl.src = nextLogo;
+  }
+
+  const amount = Number(cfg.annualAmount) || 100;
+  document.querySelectorAll("[data-price-inr]").forEach(el => { el.textContent = "₹" + amount; });
+  if (cfg.plan) document.getElementById("planTitle").textContent = cfg.plan;
+
+  const knownKeys = new Set([
+    "fullName", "phone", "alternatePhone", "houseNumber", "street", "area",
+    "mandal", "district", "state", "pinCode", "language", "deliveryTime",
+    "referralSource", "referredBy", "reporterRegion", "reporterMandal",
+    "reporterName", "reporterId", "referralPhone", "consent"
+  ]);
+  const selectMap = { district: "district", language: "language", deliveryTime: "deliveryTime", referralSource: "referralSource" };
+  const dynSection = document.getElementById("dynamicSection");
+  const dynFields = document.getElementById("dynamicFields");
+  dynFields.innerHTML = "";
+  let hasExtra = false;
+
+  for (const field of (Array.isArray(cfg.fields) ? cfg.fields : [])) {
+    if (field.showInForm === false || !field.key) continue;
+    const selId = selectMap[field.key];
+    const sel = selId ? document.getElementById(selId) : null;
+    if (sel && Array.isArray(field.options) && field.options.length) {
+      const prior = sel.value;
+      const firstPlaceholder = sel.options[0]?.value === "" ? sel.options[0].outerHTML : '<option value="">Select</option>';
+      sel.innerHTML = firstPlaceholder + field.options.map(o => `<option value="${String(o).replace(/"/g, "&quot;")}">${String(o)}</option>`).join("");
+      if (prior && field.options.includes(prior)) sel.value = prior;
+      continue;
+    }
+    if (!knownKeys.has(field.key)) {
+      hasExtra = true;
+      const wrap = document.createElement("div");
+      wrap.className = "field";
+      const lbl = document.createElement("label");
+      lbl.textContent = (field.label || field.key) + (field.required ? " *" : "");
+      lbl.setAttribute("for", "dyn_" + field.key);
+      wrap.appendChild(lbl);
+      let input;
+      if (field.type === "select") {
+        input = document.createElement("select");
+        (field.options || []).forEach(o => { const opt = document.createElement("option"); opt.value = o; opt.textContent = o; input.appendChild(opt); });
+      } else if (field.type === "boolean") {
+        input = document.createElement("input"); input.type = "checkbox";
+      } else {
+        input = document.createElement("input"); input.type = field.type === "number" ? "number" : "text";
+      }
+      input.id = "dyn_" + field.key;
+      input.dataset.dynamicKey = field.key;
+      if (field.required && field.type !== "boolean") input.required = true;
+      wrap.appendChild(input);
+      dynFields.appendChild(wrap);
+    }
+  }
+  dynSection.classList.toggle("hidden", !hasExtra);
+
+  if (!cfg.razorpayConfigured) {
+    btn.textContent = `Register · payment setup pending (₹${amount})`;
+  } else {
+    btn.textContent = `Register and continue to payment · ₹${amount}`;
+  }
+}
+
+function values(){
+ const extra = {};
+ document.querySelectorAll("[data-dynamic-key]").forEach(el => {
+  extra[el.dataset.dynamicKey] = el.type === "checkbox" ? el.checked : el.value;
+ });
+ return {
+  fullName:form.fullName.value, phone:form.phone.value, alternatePhone:form.alternatePhone.value,
+  houseNumber:form.houseNumber.value, street:form.street.value, area:form.area.value,
+  mandal:form.mandal.value, district:form.district.value, state:form.state.value,
+  pinCode:form.pinCode.value, language:form.language.value, deliveryTime:form.deliveryTime.value,
+  referralSource:form.referralSource.value, referredBy:form.referredBy.value,
+  reporterRegion:regionSelect.value, reporterMandal:reporterMandalSelect.value === "__other__" ? "Other / not listed" : reporterMandalSelect.value,
+  reporterName:reporterSelect.value === "__other__" ? reporterOtherInput.value : (reporterSelect.value === "__not_applicable__" ? "" : (reporterSelect.selectedOptions[0]?.dataset.name || "")),
+  reporterLocation:reporterSelect.selectedOptions[0]?.dataset.location || "",
+  reporterId:reporterIdInput.value,
+  referralPhone:form.referralPhone.value, consent:document.getElementById("consent").checked,
+  extraFields: extra
+ };
+}
 async function jsonPost(url, body){const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw new Error(d.error||"Request failed.");return d;}
 form.addEventListener("submit",async e=>{
- e.preventDefault();btn.disabled=true;btn.textContent="Saving registration…";
+ e.preventDefault();
+ const amount = Number(SITE_CFG.annualAmount) || 100;
+ btn.disabled=true;btn.textContent="Saving registration…";
  try{
   const reg=await jsonPost("/api/register",values());
   if(!reg.paymentReady){show("Registration saved. Payment is not available yet because Razorpay has not been configured. No payment was taken. Keep your registration ID: "+reg.registrationId,"ok");btn.textContent="Registration saved · payment setup pending";return;}
@@ -600,7 +701,7 @@ form.addEventListener("submit",async e=>{
    description:order.description,order_id:order.orderId,
    prefill:{name:form.fullName.value,contact:form.phone.value},
    notes:{registration_id:reg.registrationId},
-   theme:{color:"#102447"},
+   theme:{color: SITE_CFG.activeTheme?.accent || "#102447"},
    handler:async response=>{
     btn.textContent="Verifying payment…";
     try{
@@ -609,12 +710,12 @@ form.addEventListener("submit",async e=>{
      form.reset();btn.textContent="Payment verified · awaiting approval";
     }catch(err){show("Payment was returned by checkout but could not yet be verified: "+err.message+". Do not pay again immediately. Contact Nava Disha with registration ID "+reg.registrationId+".","err");btn.textContent="Payment verification needs attention";}
    },
-   modal:{ondismiss:()=>{show("Registration saved as pending. Payment was not confirmed. You can retry payment later; registration ID: "+reg.registrationId,"err");btn.disabled=false;btn.textContent="Retry / continue payment · ₹100";}}
+   modal:{ondismiss:()=>{show("Registration saved as pending. Payment was not confirmed. You can retry payment later; registration ID: "+reg.registrationId,"err");btn.disabled=false;btn.textContent=`Retry / continue payment · ₹${amount}`;}}
   });
-  checkout.on("payment.failed",response=>{show("Payment failed or was not completed. Your registration remains saved. Please retry later. Reference: "+reg.registrationId,"err");btn.disabled=false;btn.textContent="Retry payment · ₹100";});
+  checkout.on("payment.failed",response=>{show("Payment failed or was not completed. Your registration remains saved. Please retry later. Reference: "+reg.registrationId,"err");btn.disabled=false;btn.textContent=`Retry payment · ₹${amount}`;});
   checkout.open();
- }catch(err){show(err.message,"err");btn.disabled=false;btn.textContent="Register and continue to payment · ₹100";}
+ }catch(err){show(err.message,"err");btn.disabled=false;btn.textContent=`Register and continue to payment · ₹${amount}`;}
 });
-fetch("/api/config").then(r=>r.json()).then(c=>{if(!c.razorpayConfigured)btn.textContent="Register · payment setup pending (₹100)";}).catch(()=>{});
+fetch("/api/config",{cache:"no-store"}).then(r=>r.json()).then(applyServerConfig).catch(()=>{});
 </script>
 </body></html>
