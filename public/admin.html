@@ -1,15 +1,616 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nava Disha Admin</title>
-<style>
-body{font-family:Segoe UI,Arial,sans-serif;background:#f4f6fa;color:#172033;margin:0;padding:24px}.wrap{max-width:1200px;margin:auto}.panel{background:#fff;border:1px solid #dfe5ef;border-radius:14px;padding:20px;margin:16px 0}h1{color:#102447}.row{display:flex;gap:10px;flex-wrap:wrap}input,button,textarea{padding:11px;border:1px solid #cbd3df;border-radius:8px;font:inherit}input{min-width:280px}button{cursor:pointer;background:#102447;color:#fff;border:0;font-weight:700}button.reject{background:#8b2d24}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid #e5e9f0;padding:10px;text-align:left;vertical-align:top}th{background:#f1f4f9} .tablewrap{overflow:auto}.muted{color:#687386;font-size:13px}.msg{margin:12px 0;padding:12px;border-radius:8px;background:#eef4ff} @media(max-width:600px){body{padding:12px}input{min-width:0;width:100%}}
-</style></head><body><div class="wrap"><h1>Nava Disha · Admin Approval</h1><p class="muted">Only approve after the backend has verified a captured ₹100 Razorpay payment. This local starter uses a password header for admin API access; add proper authentication before public deployment.</p>
-<div class="panel"><label for="password">Admin password</label><div class="row" style="margin-top:8px"><input id="password" type="password" autocomplete="current-password" placeholder="Enter ADMIN_PASSWORD"><button id="load">Load registrations</button></div><div id="msg" class="msg" hidden></div></div>
-<div class="panel"><div class="tablewrap"><table><thead><tr><th>Registration</th><th>Subscriber</th><th>Area</th><th>Referral / Reporter</th><th>Payment</th><th>Approval</th><th>Action</th></tr></thead><tbody id="rows"><tr><td colspan="7">Enter admin password to load registrations.</td></tr></tbody></table></div></div></div>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nava Disha · Admin Studio</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --text: #172033;
+      --muted: #687386;
+      --border: #dfe5ef;
+      --accent: #0B2E63;
+      --accent-2: #F97316;
+      --danger: #8b2d24;
+      --logo-bg: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+    }
+    .wrap { max-width: 1280px; margin: auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo-box {
+      background: var(--logo-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+    }
+    .logo-box img { max-height: 44px; width: auto; display: block; }
+    h1, h2, h3 { margin: 0; color: var(--accent); }
+    .muted { color: var(--muted); font-size: 13px; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 14px 0;
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea, button {
+      padding: 10px 12px;
+      border: 1px solid #cbd3df;
+      border-radius: 8px;
+      font: inherit;
+    }
+    input[type="color"] { padding: 3px; height: 40px; min-width: 64px; }
+    button {
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      font-weight: 700;
+    }
+    button.secondary { background: #e8eef7; color: var(--accent); }
+    button.orange { background: var(--accent-2); color: #fff; }
+    button.reject { background: var(--danger); }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    .tab-btn.active { background: var(--accent-2); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .tablewrap { overflow: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { border-collapse: collapse; width: 100%; font-size: 13px; }
+    th, td { border-bottom: 1px solid #e5e9f0; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #f1f4f9; position: sticky; top: 0; }
+    td[contenteditable="true"] { background: #fcfdff; outline-offset: -2px; }
+    td[contenteditable="true"]:focus { background: #fffbeb; outline: 2px solid var(--accent-2); }
+    .msg { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: #eef4ff; font-size: 13px; }
+    .preview-img { max-height: 90px; border: 1px solid var(--border); border-radius: 8px; background: var(--logo-bg); padding: 6px; }
+    @media (max-width: 600px) {
+      body { padding: 10px; }
+      input, select, textarea { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo-box">
+        <img id="admin-logo" src="/navadisha-logo.png" alt="Nava Disha logo" onerror="this.style.display='none'">
+      </div>
+      <div>
+        <h1>Nava Disha · Admin Studio</h1>
+        <div class="muted">Manage approvals, Sheet cells & columns, form dropdowns, pricing, themes, and assets.</div>
+      </div>
+    </div>
+    <div class="row">
+      <input id="password" type="password" autocomplete="current-password" placeholder="ADMIN_PASSWORD (12+ chars)">
+      <button id="connect">Connect & Load All</button>
+    </div>
+  </div>
+
+  <div id="msg" class="msg" hidden></div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab-btn active" data-tab="approvals">Registrations</button>
+    <button class="tab-btn" data-tab="sheet">Sheet Editor</button>
+    <button class="tab-btn" data-tab="fields">Form & Dropdowns</button>
+    <button class="tab-btn" data-tab="config">Pricing & Sheet Tabs</button>
+    <button class="tab-btn" data-tab="themes">Themes & Images</button>
+  </div>
+
+  <!-- 1. REGISTRATIONS -->
+  <section class="panel tab-panel active" id="tab-approvals">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <h2>Registrations & Approvals</h2>
+      <button class="secondary" id="reload-regs">Refresh</button>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Registration</th><th>Subscriber</th><th>Area</th><th>Referral / Reporter</th>
+            <th>Payment</th><th>Approval</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="reg-rows">
+          <tr><td colspan="7">Enter admin password and click Connect.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2. SHEET EDITOR -->
+  <section class="panel tab-panel" id="tab-sheet">
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <div>
+        <h2>Google Sheet Grid Editor</h2>
+        <div class="muted" id="sheet-meta">Active tab: —</div>
+      </div>
+      <div class="row">
+        <button class="secondary" id="reload-sheet">Reload Sheet</button>
+        <button id="add-sheet-row">+ Add Row</button>
+      </div>
+    </div>
+
+    <div class="row" style="margin-bottom:12px">
+      <input id="new-col-name" placeholder="New column header (e.g. Ward_No)">
+      <select id="new-col-type">
+        <option value="text">text</option>
+        <option value="select">select (dropdown)</option>
+        <option value="number">number</option>
+        <option value="boolean">boolean</option>
+      </select>
+      <label class="row" style="margin:0"><input type="checkbox" id="new-col-form"> Also add to registration form</label>
+      <button class="orange" id="add-col-btn">Add Column</button>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <thead id="sheet-head"></thead>
+        <tbody id="sheet-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. FORM FIELDS & DROPDOWNS -->
+  <section class="panel tab-panel" id="tab-fields">
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <h2>Dynamic Form Fields & Dropdowns</h2>
+      <div class="row">
+        <button class="secondary" id="add-field-row">+ Add Field</button>
+        <button class="orange" id="save-fields-btn">Save Form Config</button>
+      </div>
+    </div>
+    <p class="muted">For <code>select</code> fields, enter dropdown choices separated by <code>|</code> (e.g. <code>Hyderabad|Warangal|Nalgonda</code>).</p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>Key</th><th>Label</th><th>Type</th><th>Options (| separated)</th><th>Required</th><th>Visible</th><th>Remove</th></tr>
+        </thead>
+        <tbody id="field-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. PRICING & SHEET TABS -->
+  <section class="panel tab-panel" id="tab-config">
+    <h2>Pricing & Sheet Settings</h2>
+    <div class="grid-2" style="margin-top:12px">
+      <div>
+        <label for="plan-label">Plan Label</label>
+        <input id="plan-label" placeholder="Annual E-Paper Subscription">
+      </div>
+      <div>
+        <label for="price-inr">Subscription Amount (₹)</label>
+        <input id="price-inr" type="number" min="1" step="1" placeholder="100">
+      </div>
+      <div>
+        <label for="sheet-tab-input">Data Sheet Tab</label>
+        <input id="sheet-tab-input" placeholder="Registrations">
+      </div>
+      <div>
+        <label for="config-tab-input">Config Sheet Tab</label>
+        <input id="config-tab-input" placeholder="SiteConfig">
+      </div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button class="orange" id="save-site-config">Save Pricing & Sheet Settings</button>
+    </div>
+  </section>
+
+  <!-- 5. THEMES & IMAGE UPLOAD -->
+  <section class="panel tab-panel" id="tab-themes">
+    <h2>Themes & Branding Assets</h2>
+    <div class="grid-2" style="margin-top:12px">
+      <div class="panel" style="margin:0">
+        <h3>Theme Builder</h3>
+        <div class="row" style="margin:10px 0">
+          <select id="theme-select"></select>
+          <button class="secondary" id="new-theme-btn">+ New Theme</button>
+        </div>
+        <div class="grid-2">
+          <div><label>Theme Name</label><input id="theme-name" placeholder="Nava Disha Navy"></div>
+          <div><label>Background</label><input id="theme-bg" type="color" value="#f4f6fa"></div>
+          <div><label>Surface</label><input id="theme-surface" type="color" value="#ffffff"></div>
+          <div><label>Text</label><input id="theme-text" type="color" value="#172033"></div>
+          <div><label>Primary Accent</label><input id="theme-accent" type="color" value="#0B2E63"></div>
+          <div><label>Secondary Accent</label><input id="theme-accent2" type="color" value="#F97316"></div>
+          <div><label>Logo Backing</label><input id="theme-logobg" type="color" value="#ffffff"></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button id="save-theme-btn">Save Theme</button>
+          <button class="orange" id="activate-theme-btn">Set Active on Site</button>
+        </div>
+      </div>
+
+      <div class="panel" style="margin:0">
+        <h3>Upload Logo / Banner Image</h3>
+        <p class="muted">Uploads to <code>/api/admin/assets/upload</code> (persist to Drive/Blob/Sheet asset URL on Vercel).</p>
+        <label for="asset-target">Target Slot</label>
+        <select id="asset-target" style="margin-bottom:10px">
+          <option value="logo">Brand Logo (navadisha-logo.png)</option>
+          <option value="banner">Hero Banner</option>
+          <option value="custom">Custom Asset</option>
+        </select>
+        <input id="asset-file" type="file" accept="image/*" style="margin-bottom:10px">
+        <div class="row">
+          <button id="upload-asset-btn">Upload Image</button>
+        </div>
+        <div style="margin-top:12px">
+          <img id="asset-preview" class="preview-img" src="/navadisha-logo.png" alt="Preview">
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
 <script>
-const pwd=document.getElementById("password"), rows=document.getElementById("rows"), msg=document.getElementById("msg");
-function message(t){msg.hidden=false;msg.textContent=t;}
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-async function api(url,opts={}){const r=await fetch(url,{...opts,headers:{"Content-Type":"application/json","x-admin-password":pwd.value,...(opts.headers||{})}});const d=await r.json().catch(()=>({error:"Unexpected server response"}));if(!r.ok)throw new Error(d.error||"Request failed");return d;}
-async function load(){try{const list=await api("/api/admin/registrations");rows.innerHTML="";if(!list.length){rows.innerHTML='<tr><td colspan="7">No registrations yet.</td></tr>';return;}for(const r of list){const tr=document.createElement("tr");const cells=[esc(r.registrationId),esc(r.fullName)+"<br>"+esc(r.phone)+"<br><span class='muted'>"+esc(r.createdAt)+"</span>",esc(r.area)+", "+esc(r.district),esc(r.referralSource)+"<br>"+esc(r.referredBy||"")+"<br>"+esc(r.reporterName||"")+" ("+esc(r.reporterId||"—")+")",esc(r.paymentStatus)+"<br>"+esc(r.paymentVerificationStatus)+"<br>"+esc(r.razorpayPaymentId||"No payment ID"),esc(r.adminApprovalStatus)+"<br>"+esc(r.activationStatus)];cells.forEach((c,i)=>{const td=document.createElement("td");td.innerHTML=c;tr.appendChild(td);});const td=document.createElement("td");if(r.paymentStatus==="Paid"&&r.paymentVerificationStatus==="Verified"&&r.adminApprovalStatus==="Pending"){const b=document.createElement("button");b.textContent="Approve & activate";b.onclick=async()=>{try{await api("/api/admin/registrations/"+encodeURIComponent(r.registrationId)+"/approve",{method:"POST",body:"{}"});message("Approved and activated "+r.registrationId);load();}catch(e){message(e.message)}};td.appendChild(b);}else td.textContent=r.adminApprovalStatus==="Approved"?"Activated":(r.paymentStatus==="Paid"?"Awaiting review":"Awaiting verified payment");const reject=document.createElement("button");reject.textContent="Reject";reject.className="reject";reject.style.marginTop="6px";reject.onclick=async()=>{const note=prompt("Reason for rejection (optional):")||"";try{await api("/api/admin/registrations/"+encodeURIComponent(r.registrationId)+"/reject",{method:"POST",body:JSON.stringify({note})});message("Rejected "+r.registrationId);load();}catch(e){message(e.message)}};td.appendChild(document.createElement("br"));td.appendChild(reject);tr.appendChild(td);rows.appendChild(tr);}}catch(e){message(e.message)}}
-document.getElementById("load").onclick=load;
-</script></body></html>
+const $ = (id) => document.getElementById(id);
+const msg = $("msg");
+let sheetState = { tab: "Registrations", headers: [], rows: [] };
+let fieldState = [];
+let themesState = [];
+let activeThemeId = "default";
+
+function notify(text, isError = false) {
+  msg.hidden = false;
+  msg.textContent = text;
+  msg.style.background = isError ? "#fdecec" : "#eef4ff";
+  msg.style.color = isError ? "#8b2d24" : "#172033";
+}
+
+function esc(v) {
+  return String(v ?? "").replace(/[&<>"']/g, (c) => (
+    { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+  ));
+}
+
+async function api(url, opts = {}) {
+  const headers = { "x-admin-password": $("password").value, ...(opts.headers || {}) };
+  if (!(opts.body instanceof FormData) && !headers["Content-Type"]) {
+    headers["Content-Type"] = "application/json";
+  }
+  const r = await fetch(url, { ...opts, headers });
+  const d = await r.json().catch(() => ({ error: "Unexpected server response" }));
+  if (!r.ok) throw new Error(d.error || `Request failed (${r.status})`);
+  return d;
+}
+
+// Tabs
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+  btn.onclick = () => {
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+    btn.classList.add("active");
+    $("tab-" + btn.dataset.tab).classList.add("active");
+  };
+});
+
+// 1. Registrations
+async function loadRegistrations() {
+  const data = await api("/api/admin/registrations");
+  const list = Array.isArray(data) ? data : (data.registrations || []);
+  const tbody = $("reg-rows");
+  tbody.innerHTML = "";
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="7">No registrations yet.</td></tr>';
+    return;
+  }
+  for (const r of list) {
+    const tr = document.createElement("tr");
+    const cols = [
+      esc(r.registrationId),
+      `${esc(r.fullName)}<br>${esc(r.phone)}<br><span class="muted">${esc(r.createdAt)}</span>`,
+      `${esc(r.area)}, ${esc(r.district)}`,
+      `${esc(r.referralSource)}<br>${esc(r.referredBy || "")}<br>${esc(r.reporterName || "")} (${esc(r.reporterId || "—")})`,
+      `${esc(r.paymentStatus)}<br>${esc(r.paymentVerificationStatus)}<br>${esc(r.razorpayPaymentId || "No payment ID")}`,
+      `${esc(r.adminApprovalStatus)}<br>${esc(r.activationStatus)}${r.adminNotes ? `<br><span class="muted">Note: ${esc(r.adminNotes)}</span>` : ""}`
+    ];
+    cols.forEach((html) => {
+      const td = document.createElement("td");
+      td.innerHTML = html;
+      tr.appendChild(td);
+    });
+    const td = document.createElement("td");
+    if (r.paymentStatus === "Paid" && r.paymentVerificationStatus === "Verified" && r.adminApprovalStatus === "Pending") {
+      const approve = document.createElement("button");
+      approve.textContent = "Approve & activate";
+      approve.onclick = async () => {
+        try {
+          await api(`/api/admin/registrations/${encodeURIComponent(r.registrationId)}/approve`, { method: "POST", body: "{}" });
+          notify(`Approved ${r.registrationId}`);
+          loadRegistrations();
+        } catch (e) { notify(e.message, true); }
+      };
+      td.appendChild(approve);
+    } else {
+      td.textContent = r.adminApprovalStatus === "Approved" ? "Activated" : (r.paymentStatus === "Paid" ? "Awaiting review" : "Awaiting verified payment");
+    }
+    const reject = document.createElement("button");
+    reject.textContent = "Reject";
+    reject.className = "reject";
+    reject.style.marginTop = "6px";
+    reject.onclick = async () => {
+      const note = prompt("Reason for rejection (optional):") || "";
+      try {
+        await api(`/api/admin/registrations/${encodeURIComponent(r.registrationId)}/reject`, {
+          method: "POST",
+          body: JSON.stringify({ note })
+        });
+        notify(`Rejected ${r.registrationId}`);
+        loadRegistrations();
+      } catch (e) { notify(e.message, true); }
+    };
+    td.appendChild(document.createElement("br"));
+    td.appendChild(reject);
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+  }
+}
+
+// 2. Sheet Grid Editor
+async function loadSheet() {
+  const data = await api("/api/admin/sheet");
+  sheetState = data;
+  $("sheet-meta").textContent = `Active tab: ${data.tab} · ${data.rows.length} rows · ${data.headers.length} columns`;
+  $("sheet-head").innerHTML = `<tr><th>Row</th>${data.headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr>`;
+  const body = $("sheet-body");
+  body.innerHTML = "";
+  for (const row of data.rows) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td class="muted">${row.rowNumber}</td>`;
+    row.cells.forEach((cell) => {
+      const td = document.createElement("td");
+      td.contentEditable = "true";
+      td.textContent = cell.value ?? "";
+      td.onblur = async () => {
+        const nextVal = td.textContent;
+        if (nextVal === (cell.value ?? "")) return;
+        try {
+          await api("/api/admin/sheet/cell", {
+            method: "PATCH",
+            body: JSON.stringify({ rowNumber: row.rowNumber, colIndex: cell.colIndex, value: nextVal })
+          });
+          cell.value = nextVal;
+          notify(`Saved ${data.tab} row ${row.rowNumber}, col "${cell.header}"`);
+        } catch (e) { notify(e.message, true); }
+      };
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  }
+}
+
+$("add-col-btn").onclick = async () => {
+  try {
+    const header = $("new-col-name").value.trim();
+    const fieldType = $("new-col-type").value;
+    const addToForm = $("new-col-form").checked;
+    await api("/api/admin/sheet/columns", {
+      method: "POST",
+      body: JSON.stringify({ header, fieldType, addToForm, options: [] })
+    });
+    $("new-col-name").value = "";
+    notify(`Added column "${header}"`);
+    await Promise.all([loadSheet(), loadConfig()]);
+  } catch (e) { notify(e.message, true); }
+};
+
+$("add-sheet-row").onclick = async () => {
+  try {
+    const values = Object.fromEntries(sheetState.headers.map((h) => [h, ""]));
+    await api("/api/admin/sheet/rows", { method: "POST", body: JSON.stringify({ values }) });
+    notify("Appended new row to Sheet");
+    await loadSheet();
+  } catch (e) { notify(e.message, true); }
+};
+
+// 3. Form Fields & Dropdowns
+function renderFields() {
+  const tbody = $("field-rows");
+  tbody.innerHTML = "";
+  fieldState.forEach((f, idx) => {
+    const tr = document.createElement("tr");
+    const optsText = Array.isArray(f.options) ? f.options.join("|") : (f.options || "");
+    tr.innerHTML = `
+      <td><input data-k="key" value="${esc(f.key)}"></td>
+      <td><input data-k="label" value="${esc(f.label)}"></td>
+      <td>
+        <select data-k="type">
+          ${["text", "select", "number", "tel", "email", "boolean"].map((t) =>
+            `<option value="${t}" ${f.type === t ? "selected" : ""}>${t}</option>`
+          ).join("")}
+        </select>
+      </td>
+      <td><input data-k="options" value="${esc(optsText)}" placeholder="Opt1|Opt2|Opt3"></td>
+      <td><input type="checkbox" data-k="required" ${f.required ? "checked" : ""}></td>
+      <td><input type="checkbox" data-k="showInForm" ${f.showInForm !== false ? "checked" : ""}></td>
+      <td><button class="reject" data-del="${idx}">X</button></td>
+    `;
+    tr.querySelector("[data-del]").onclick = () => {
+      fieldState.splice(idx, 1);
+      renderFields();
+    };
+    tbody.appendChild(tr);
+  });
+}
+
+$("add-field-row").onclick = () => {
+  fieldState.push({ key: "", label: "", type: "text", options: [], required: false, showInForm: true });
+  renderFields();
+};
+
+$("save-fields-btn").onclick = async () => {
+  try {
+    const rows = [...$("field-rows").querySelectorAll("tr")];
+    const fields = rows.map((tr, order) => ({
+      order,
+      key: tr.querySelector('[data-k="key"]').value.trim(),
+      label: tr.querySelector('[data-k="label"]').value.trim(),
+      type: tr.querySelector('[data-k="type"]').value,
+      options: tr.querySelector('[data-k="options"]').value.split("|").map((s) => s.trim()).filter(Boolean),
+      required: tr.querySelector('[data-k="required"]').checked,
+      showInForm: tr.querySelector('[data-k="showInForm"]').checked
+    })).filter((f) => f.key);
+    await api("/api/admin/config/fields", { method: "PUT", body: JSON.stringify({ fields }) });
+    fieldState = fields;
+    notify("Saved form fields and dropdown options");
+  } catch (e) { notify(e.message, true); }
+};
+
+// 4. Pricing & Sheet Config + 5. Themes
+function applyThemePreview(t) {
+  if (!t) return;
+  const r = document.documentElement.style;
+  r.setProperty("--bg", t.bg || "#f4f6fa");
+  r.setProperty("--surface", t.surface || "#ffffff");
+  r.setProperty("--text", t.text || "#172033");
+  r.setProperty("--accent", t.accent || "#0B2E63");
+  r.setProperty("--accent-2", t.accent2 || "#F97316");
+  r.setProperty("--logo-bg", t.logoBg || "#ffffff");
+}
+
+function fillThemeForm(t) {
+  $("theme-name").value = t.name || t.id || "";
+  $("theme-bg").value = t.bg || "#f4f6fa";
+  $("theme-surface").value = t.surface || "#ffffff";
+  $("theme-text").value = t.text || "#172033";
+  $("theme-accent").value = t.accent || "#0B2E63";
+  $("theme-accent2").value = t.accent2 || "#F97316";
+  $("theme-logobg").value = t.logoBg || "#ffffff";
+  applyThemePreview(t);
+}
+
+async function loadConfig() {
+  const cfg = await api("/api/admin/config");
+  const site = cfg.siteConfig || {};
+  $("plan-label").value = site.planLabel || "Annual E-Paper Subscription";
+  $("price-inr").value = Math.round((site.pricePaise ?? 10000) / 100);
+  $("sheet-tab-input").value = site.trackingSheetTab || "Registrations";
+  $("config-tab-input").value = site.configSheetTab || "SiteConfig";
+  activeThemeId = site.activeThemeId || "default";
+
+  fieldState = cfg.fields || [];
+  renderFields();
+
+  themesState = cfg.themes || [];
+  const sel = $("theme-select");
+  sel.innerHTML = themesState.map((t) =>
+    `<option value="${esc(t.id)}" ${t.id === activeThemeId ? "selected" : ""}>${esc(t.name || t.id)}</option>`
+  ).join("");
+  const current = themesState.find((t) => t.id === activeThemeId) || themesState[0];
+  if (current) fillThemeForm(current);
+}
+
+$("save-site-config").onclick = async () => {
+  try {
+    const priceRupees = Number($("price-inr").value);
+    if (!Number.isFinite(priceRupees) || priceRupees <= 0) throw new Error("Enter a valid price in ₹.");
+    await api("/api/admin/config/site", {
+      method: "PUT",
+      body: JSON.stringify({
+        planLabel: $("plan-label").value.trim(),
+        pricePaise: Math.round(priceRupees * 100),
+        trackingSheetTab: $("sheet-tab-input").value.trim(),
+        configSheetTab: $("config-tab-input").value.trim()
+      })
+    });
+    notify("Saved pricing and Sheet settings");
+  } catch (e) { notify(e.message, true); }
+};
+
+$("theme-select").onchange = () => {
+  const t = themesState.find((x) => x.id === $("theme-select").value);
+  if (t) fillThemeForm(t);
+};
+
+$("new-theme-btn").onclick = () => {
+  fillThemeForm({ id: "", name: "Custom Theme", bg: "#f8fafc", surface: "#ffffff", text: "#0f172a", accent: "#0B2E63", accent2: "#F97316", logoBg: "#ffffff" });
+};
+
+function readThemeForm() {
+  const name = $("theme-name").value.trim() || "Custom Theme";
+  const id = $("theme-select").value || name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  return {
+    id,
+    name,
+    bg: $("theme-bg").value,
+    surface: $("theme-surface").value,
+    text: $("theme-text").value,
+    accent: $("theme-accent").value,
+    accent2: $("theme-accent2").value,
+    logoBg: $("theme-logobg").value
+  };
+}
+
+$("save-theme-btn").onclick = async () => {
+  try {
+    const theme = readThemeForm();
+    await api("/api/admin/config/themes", { method: "POST", body: JSON.stringify(theme) });
+    notify(`Saved theme "${theme.name}"`);
+    await loadConfig();
+  } catch (e) { notify(e.message, true); }
+};
+
+$("activate-theme-btn").onclick = async () => {
+  try {
+    const theme = readThemeForm();
+    await api("/api/admin/config/themes", { method: "POST", body: JSON.stringify(theme) });
+    await api("/api/admin/config/site", { method: "PUT", body: JSON.stringify({ activeThemeId: theme.id }) });
+    activeThemeId = theme.id;
+    applyThemePreview(theme);
+    notify(`Activated theme "${theme.name}"`);
+  } catch (e) { notify(e.message, true); }
+};
+
+// Image Upload
+$("upload-asset-btn").onclick = async () => {
+  try {
+    const file = $("asset-file").files?.[0];
+    if (!file) throw new Error("Choose an image file first.");
+    const fd = new FormData();
+    fd.append("slot", $("asset-target").value);
+    fd.append("file", file);
+    const res = await api("/api/admin/assets/upload", { method: "POST", body: fd });
+    if (res.url) {
+      $("asset-preview").src = res.url;
+      if ($("asset-target").value === "logo") $("admin-logo").src = res.url;
+    }
+    notify(`Uploaded ${file.name}`);
+  } catch (e) { notify(e.message, true); }
+};
+
+$("connect").onclick = async () => {
+  try {
+    await Promise.all([loadRegistrations(), loadSheet(), loadConfig()]);
+    notify("Connected and loaded admin data.");
+  } catch (e) { notify(e.message, true); }
+};
+$("reload-regs").onclick = () => loadRegistrations().catch((e) => notify(e.message, true));
+$("reload-sheet").onclick = () => loadSheet().catch((e) => notify(e.message, true));
+</script>
+</body>
+</html>
